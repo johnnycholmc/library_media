@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Library Media Specialist Community (LMS) - University of South Alabama</title>
+    <title>Library Media Specialist Community (LMS) - University of South Alabama</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,8 +40,18 @@
         }
     </script>
     <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
         .hero-gradient {
             background: linear-gradient(135deg, #0A192F 0%, #112240 50%, #1E3A8A 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00A896 0%, #F2A900 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         .nav-link.active {
             color: #26d0ce;
@@ -71,9 +81,9 @@
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden md:flex items-center space-x-1 lg:space-x-3">
-                    <a href="index.html#home" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Home</a>
-                    <a href="index.html#med-program" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">M.Ed. Program</a>
-                    <a href="internship.html" class="nav-link active px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Internship</a>
+                    <a href="index.html#home" onclick="setActiveNav(this)" class="nav-link active px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Home</a>
+                    <a href="index.html#med-program" onclick="setActiveNav(this)" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">M.Ed. Program</a>
+                    <a href="internship.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Internship</a>
                     <a href="comprehensive-exam.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Comp Exam</a>
                     <a href="faq.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">FAQ</a>
                     <a href="contact.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Contact</a>
@@ -100,174 +110,465 @@
 
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-navy-800 px-4 pt-2 pb-4 space-y-2">
-            <a href="index.html#home" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Home</a>
-            <a href="index.html#med-program" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">M.Ed. Program</a>
-            <a href="internship.html" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-teal-400 bg-navy-900">Internship</a>
+            <a href="index.html#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-teal-400 bg-navy-900">Home</a>
+            <a href="index.html#med-program" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">M.Ed. Program</a>
+            <a href="internship.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Internship</a>
             <a href="comprehensive-exam.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Comp Exam</a>
             <a href="faq.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">FAQ</a>
             <a href="contact.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Contact</a>
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Main Content Wrapper -->
     <main class="flex-grow">
-        <!-- Page Banner -->
-        <section class="hero-gradient text-white py-14 border-b-4 border-teal-500">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-                <div class="inline-flex items-center space-x-2 bg-gold-500/20 border border-gold-500/40 rounded-full px-3.5 py-1 text-xs text-gold-400 font-bold">
-                    <span>Clinical Experience</span>
-                    <span>•</span>
-                    <span>EDM 595A / EDM 595B / EDM 595C</span>
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="scroll-mt-20">
+            <!-- Hero Banner -->
+            <div class="hero-gradient text-white relative overflow-hidden py-16 lg:py-24">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#00A896_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center space-x-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-xs text-teal-300 font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                                <span>University of South Alabama • College of Ed</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                                Prepare to Become a <span class="text-gradient">School Library Media Specialist</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                                Build the knowledge and practical skills to lead a school library that inspires reading, supports teaching, and helps students navigate information with confidence. The University of South Alabama’s Library Media program connects coursework with hands-on internship experiences, preparing educators across Mobile, the Gulf Coast, and beyond to teach information and media literacy, build diverse collections, and thoughtfully integrate educational technology.
+                            </p>
+                            
+                            <!-- Hero CTA Grid -->
+                            <div class="pt-4 flex flex-wrap gap-3 justify-center lg:justify-start">
+                                <a href="https://discord.gg/ZZGnaVb3zE" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center text-sm">
+                                    <i class="fa-brands fa-discord text-lg mr-2"></i> Join Community Discord
+                                </a>
+                                <a href="#med-program" class="bg-teal-500 hover:bg-teal-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center text-sm">
+                                    <i class="fa-solid fa-graduation-cap text-lg mr-2"></i> Explore M.Ed. Degree
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Badge Logo Display Card -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div class="relative group max-w-sm w-full">
+                                <div class="absolute -inset-1 bg-gradient-to-r from-teal-500 to-gold-500 rounded-3xl blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                                <div class="relative glass-card bg-navy-900 rounded-3xl p-8 border border-navy-700 text-center shadow-2xl space-y-6">
+                                    
+                                    <div class="w-48 h-48 mx-auto relative rounded-3xl bg-white border-4 border-gold-500 shadow-xl flex items-center justify-center p-2 transform group-hover:scale-105 transition duration-300">
+                                        <img src="LMS Logo.jpeg" alt="Library Media Community Main Logo" class="w-full h-full object-cover rounded-2xl">
+                                    </div>
+
+                                    <div>
+                                        <h3 class="text-xl font-bold text-white">Library Media Specialist Community</h3>
+                                        <p class="text-xs text-teal-300 font-semibold mt-1">Open Professional Network & Research Hub</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">Library Media Internship Hub</h1>
-                <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
-                    Three 100-hour clinical placements (300 hours total) bridging coursework with AASL National Standards across elementary (K–6), secondary (Grades 7–12), and approved library settings.
-                </p>
             </div>
         </section>
 
-        <!-- EMBEDDED INTERNSHIP PRESENTATION SLIDES -->
-        <section class="py-14 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4 max-w-[960px] mx-auto mb-6">
-                    <div class="space-y-1 text-center md:text-left">
-                        <span class="bg-teal-50 text-teal-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Internship Presentation</span>
-                        <h2 class="text-2xl font-extrabold text-navy-900">Internship Orientation & Guidelines Deck</h2>
-                    </div>
-                    <a href="https://docs.google.com/presentation/d/1GCVTaimrjNdNCDQErGq3xZKKLyFox1RbNWtem1fiTUQ/edit?usp=sharing" target="_blank" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center shrink-0 shadow-sm">
-                        Open in Google Slides <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
-                    </a>
-                </div>
-
-                <div class="bg-slate-50 rounded-3xl border border-slate-200 shadow-xl overflow-hidden p-4 flex justify-center">
-                    <div class="w-full max-w-[960px] h-[569px]">
-                        <iframe src="https://docs.google.com/presentation/d/1GCVTaimrjNdNCDQErGq3xZKKLyFox1RbNWtem1fiTUQ/embed?start=false&loop=false&delayms=3000" frameborder="0" width="100%" height="100%" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" class="rounded-2xl bg-white"></iframe>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- DISTINCT SECTION BREAK -->
-        <div class="bg-navy-900 border-y-4 border-gold-500 py-4">
+        <!-- DISTINCT SECTION BREAK: ORIENTATION -->
+        <div class="bg-slate-100 border-y-2 border-slate-200 py-4">
             <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-4">
-                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-r from-transparent to-teal-400"></span>
-                <span class="bg-navy-950 text-teal-400 text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md border border-teal-500/40">
-                    <i class="fa-solid fa-layer-group mr-1.5"></i> Internship Courses & Tevera Requirements
+                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-r from-transparent to-teal-500"></span>
+                <span class="bg-navy-900 text-teal-400 text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-sm border border-teal-500/30">
+                    <i class="fa-solid fa-presentation-screen mr-1.5"></i> Section 01 • Program Orientation
                 </span>
-                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-l from-transparent to-teal-400"></span>
+                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-l from-transparent to-teal-500"></span>
             </div>
         </div>
 
-        <!-- INTERNSHIP CATEGORIES & LOGISTICS (UPDATED TO MATCH SLIDE) -->
-        <section class="py-16 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- EDM 595A -->
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-7 space-y-5 border-l-4 border-l-rose-600 flex flex-col justify-between">
-                        <div class="space-y-4">
-                            <div>
-                                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">EDM 595A</span>
-                                <h3 class="font-extrabold text-navy-900 text-2xl mt-0.5">Internship A</h3>
-                            </div>
-
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-                                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Paired Course</span>
-                                <p class="text-sm font-semibold text-slate-700 mt-0.5">EDM 581 Media Center Management</p>
-                            </div>
-
-                            <div class="py-2">
-                                <span class="text-3xl font-extrabold text-navy-900 tracking-tight">100 hours</span>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-200 pt-4 space-y-1">
-                            <h4 class="font-extrabold text-navy-900 text-base">A: Elementary</h4>
-                            <p class="text-sm text-slate-600 font-medium"><i class="fa-solid fa-school text-rose-600 mr-1.5"></i> K–6 school library</p>
-                        </div>
-                    </div>
-
-                    <!-- EDM 595B -->
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-7 space-y-5 border-l-4 border-l-rose-600 flex flex-col justify-between">
-                        <div class="space-y-4">
-                            <div>
-                                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">EDM 595B</span>
-                                <h3 class="font-extrabold text-navy-900 text-2xl mt-0.5">Internship B</h3>
-                            </div>
-
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-                                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Paired Course</span>
-                                <p class="text-sm font-semibold text-slate-700 mt-0.5">EDM 580 Information Literacy</p>
-                            </div>
-
-                            <div class="py-2">
-                                <span class="text-3xl font-extrabold text-navy-900 tracking-tight">100 hours</span>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-200 pt-4 space-y-1">
-                            <h4 class="font-extrabold text-navy-900 text-base">B: Secondary</h4>
-                            <p class="text-sm text-slate-600 font-medium"><i class="fa-solid fa-school text-rose-600 mr-1.5"></i> Grades 7–12 school library</p>
-                        </div>
-                    </div>
-
-                    <!-- EDM 595C -->
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-7 space-y-5 border-l-4 border-l-rose-600 flex flex-col justify-between">
-                        <div class="space-y-4">
-                            <div>
-                                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">EDM 595C</span>
-                                <h3 class="font-extrabold text-navy-900 text-2xl mt-0.5">Internship C</h3>
-                            </div>
-
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-                                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Paired Course</span>
-                                <p class="text-sm font-semibold text-slate-700 mt-0.5">EDM 583 Library Media Programs</p>
-                            </div>
-
-                            <div class="py-2">
-                                <span class="text-3xl font-extrabold text-navy-900 tracking-tight">100 hours</span>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-200 pt-4 space-y-1">
-                            <h4 class="font-extrabold text-navy-900 text-base">C: Approved setting</h4>
-                            <p class="text-sm text-slate-600 font-medium"><i class="fa-solid fa-building-columns text-teal-600 mr-1.5"></i> School, public, or university library</p>
-                        </div>
-                    </div>
+        <!-- Orientation Slide Section -->
+        <section class="bg-slate-50 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2 mb-8">
+                    <span class="bg-teal-50 text-teal-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Program Overview</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Program Orientation Slide</h2>
+                    <p class="text-slate-600 text-xs">Review the core orientation slides for the Library Media program below.</p>
                 </div>
-
-                <!-- Internship Logistical Requirements & Tevera Link -->
-                <div class="bg-navy-900 text-white p-8 rounded-3xl border border-navy-700 shadow-xl space-y-6">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-navy-800 pb-4">
-                        <div>
-                            <h3 class="text-xl font-bold">Action Plan, Tevera & Daily Documentation</h3>
-                            <p class="text-slate-300 text-xs mt-1">Tevera Clinical Placement Portal & Daily Logs</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://southalabama.tevera.app/#/logon" target="_blank" class="bg-teal-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-teal-600 transition flex items-center">
-                                <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Tevera Login
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-300">
-                        <div class="space-y-2 bg-navy-950 p-4 rounded-xl border border-navy-800">
-                            <h4 class="font-bold text-teal-400 text-sm">1. Collaborative Action Plan</h4>
-                            <p>Developed with supervising librarian using AASL National Standards. Includes progress reflections at midterm and final evaluation.</p>
-                        </div>
-
-                        <div class="space-y-2 bg-navy-950 p-4 rounded-xl border border-navy-800">
-                            <h4 class="font-bold text-gold-400 text-sm">2. Daily Google Docs Journal</h4>
-                            <p>Shared with course instructor. Document daily activities, feelings, and reflections. Must match Tevera time log entries.</p>
-                        </div>
-
-                        <div class="space-y-2 bg-navy-950 p-4 rounded-xl border border-navy-800">
-                            <h4 class="font-bold text-teal-400 text-sm">3. 100 Hours per Internship</h4>
-                            <p>Complete 100 clinical hours per course (EDM 595A, 595B, and 595C) across Elementary, Secondary, and Approved settings.</p>
-                        </div>
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden p-4 flex justify-center">
+                    <div class="w-full max-w-[960px] h-[569px]">
+                        <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vSAHAzdIXWF-zrFUNF_CUVWxL-anTvr_86xvnXrI5sFNr7tIjLZeTC-7eKEIVNla8CLj4p1wvND2-qD/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="100%" height="100%" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" class="rounded-2xl"></iframe>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- DISTINCT SECTION BREAK: M.ED. PROGRAM -->
+        <div class="bg-navy-900 border-y-4 border-teal-500 py-5">
+            <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-4">
+                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-r from-transparent to-gold-500"></span>
+                <span class="bg-navy-950 text-gold-400 text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md border border-gold-500/40">
+                    <i class="fa-solid fa-graduation-cap mr-1.5"></i> Section 02 • Degree & Pathways
+                </span>
+                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-l from-transparent to-gold-500"></span>
+            </div>
+        </div>
+
+        <!-- M.ED. SECTION -->
+        <section id="med-program" class="scroll-mt-20 py-16 bg-white">
+            <!-- M.Ed Hero Header -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 space-y-4">
+                <div class="flex items-center space-x-2 text-xs text-teal-600 font-bold">
+                    <span>USA College of Education</span>
+                    <span>•</span>
+                    <span>M.Ed. in Educational Media</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900">Library Media Master's Degree (M.Ed.)</h1>
+                <p class="text-slate-600 text-sm max-w-3xl leading-relaxed">
+                    A fully online program designed to prepare visionary school librarians to plan, design, and manage modern school media centers. Admits every term for working educators.
+                </p>
+            </div>
+
+            <!-- Key Program Features Bar -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0">
+                            <i class="fa-solid fa-laptop"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-medium block">Format</span>
+                            <span class="text-sm font-bold text-navy-900">100% Online</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-amber-50 text-gold-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-medium block">Duration</span>
+                            <span class="text-sm font-bold text-navy-900">5 - 6 Semesters</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-medium block">Total Credit Hours</span>
+                            <span class="text-sm font-bold text-navy-900">30 Semester Hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive HTML Program Pathways Section -->
+            <div id="program-pathways" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="bg-gold-500/20 text-gold-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Curriculum Roadmap</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Interactive Program & Certification Pathways</h2>
+                    <p class="text-slate-600 text-xs">Hover over the Certification Pathway coursework box below to view transcript waiver policies.</p>
+                </div>
+
+                <!-- Interactive Flowchart Container -->
+                <div class="bg-slate-50 p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-xl space-y-8 overflow-x-auto">
+                    
+                    <!-- Row 1: M.Ed in Library Media -->
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 min-w-[800px] pb-6 border-b border-slate-200">
+                        <!-- Program Box -->
+                        <div class="w-48 bg-white border-2 border-navy-900 rounded-2xl p-4 text-center shadow-sm">
+                            <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">Program</span>
+                            <h4 class="font-bold text-navy-900 text-sm">M.Ed. in Library Media</h4>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-slate-400 hidden md:block"></i>
+
+                        <!-- Coursework Box -->
+                        <div class="flex-1 bg-white border-2 border-slate-300 rounded-2xl p-4 space-y-3 shadow-sm mx-2">
+                            <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">Coursework + Internship</span>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center text-xs font-semibold text-navy-900">
+                                Required Courses: 21 credits<br>
+                                <span class="text-slate-600 font-normal">Diversity: 6 credits &nbsp;|&nbsp; Research: 3 credits</span>
+                            </div>
+                            <a href="internship.html" class="block bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-xl p-2.5 text-center text-xs font-semibold text-teal-800 transition">
+                                Concurrent Internship (Supervised Practice & Problem-Solving) &rarr;
+                            </a>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-slate-400 hidden md:block"></i>
+
+                        <!-- Completion Assessments -->
+                        <div class="w-56 space-y-2">
+                            <a href="comprehensive-exam.html" class="block bg-teal-50/60 hover:bg-teal-100/80 border border-teal-200 rounded-xl p-3 text-center text-xs font-medium text-navy-900 transition">
+                                Comprehensive Exam &rarr;<br><span class="text-[10px] text-slate-500">(Internship-Based Problem-Solving Paper)</span>
+                            </a>
+                            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center text-xs font-medium text-slate-700">
+                                Praxis Examination
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-slate-400 hidden md:block"></i>
+
+                        <!-- Award Box -->
+                        <div class="w-44 bg-white border-2 border-navy-900 rounded-2xl p-4 text-center shadow-sm">
+                            <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">Award</span>
+                            <h4 class="font-bold text-navy-900 text-sm">M.Ed. Degree</h4>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Library Media Certification Pathway (WITH HOVER TOOLTIP) -->
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 min-w-[800px] relative pt-2">
+                        <!-- Program Box -->
+                        <div class="w-48 bg-white border-2 border-navy-900 rounded-2xl p-4 text-center shadow-sm">
+                            <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">Program</span>
+                            <h4 class="font-bold text-navy-900 text-sm">Library Media Certification Pathway</h4>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-slate-400 hidden md:block"></i>
+
+                        <!-- Coursework Box with HOVER EFFECT -->
+                        <div class="flex-1 relative group bg-amber-50/60 border-2 border-amber-300 rounded-2xl p-4 space-y-3 shadow-md mx-2 cursor-pointer transition">
+                            <span class="text-[10px] font-extrabold text-amber-700 uppercase tracking-wider block">Coursework + Internship (Hover Me)</span>
+                            <div class="bg-white border border-amber-200 rounded-xl p-3 text-center text-xs font-semibold text-navy-900">
+                                Required Courses: 21 credits<br>
+                                <span class="text-slate-600 font-normal">Diversity: 6 credits* &nbsp;|&nbsp; Research: 3 credits*</span>
+                            </div>
+                            <a href="internship.html" class="block bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-xl p-2.5 text-center text-xs font-semibold text-teal-800 transition">
+                                Concurrent Internship (Supervised Practice & Problem-Solving) &rarr;
+                            </a>
+
+                            <!-- Tooltip Popup on Hover -->
+                            <div class="absolute left-1/2 -translate-x-1/2 bottom-full mb-3 hidden group-hover:block w-80 bg-navy-900 text-white text-[11px] rounded-xl p-3 shadow-2xl z-20 border border-gold-500 text-center leading-relaxed">
+                                <i class="fa-solid fa-circle-info text-gold-400 mr-1"></i>
+                                *diversity and research coursework may be waived following a review of prior graduate transcripts. Required coursework cannot be waived.
+                                <div class="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-navy-900"></div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-slate-400 hidden md:block"></i>
+
+                        <!-- Completion Assessments -->
+                        <div class="w-56 space-y-2">
+                            <a href="comprehensive-exam.html" class="block bg-teal-50/60 hover:bg-teal-100/80 border border-teal-200 rounded-xl p-3 text-center text-xs font-medium text-navy-900 transition">
+                                Comprehensive Exam &rarr;<br><span class="text-[10px] text-slate-500">(Internship-Based Problem-Solving Paper)</span>
+                            </a>
+                            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center text-xs font-medium text-slate-700">
+                                Praxis Examination
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-slate-400 hidden md:block"></i>
+
+                        <!-- Award Box -->
+                        <div class="w-44 bg-white border-2 border-navy-900 rounded-2xl p-4 text-center shadow-sm">
+                            <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">Award</span>
+                            <h4 class="font-bold text-navy-900 text-sm">Library Media Certification</h4>
+                        </div>
+                    </div>
+
+                    <!-- Footer Note -->
+                    <div class="pt-4 text-center text-xs text-slate-500 border-t border-slate-200">
+                        *diversity and research coursework may be waived following a review of prior graduate transcripts. Required coursework cannot be waived.
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Embedded CINS Network Knowledge Hub -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 flex justify-center">
+                <div class="bg-slate-50 rounded-3xl border border-slate-200 shadow-xl overflow-hidden p-6 space-y-4 text-center w-full max-w-5xl">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b pb-4">
+                        <div class="text-left">
+                            <span class="bg-teal-50 text-teal-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Central Knowledge Hub</span>
+                            <h3 class="text-xl font-extrabold text-navy-900 mt-1">CINS Library Media Network Knowledge Site</h3>
+                            <p class="text-xs text-slate-500">Explore interactive modules, course sequences, and academic resources directly below.</p>
+                        </div>
+                        <a href="https://johnnycholmc.github.io/CINS/?program=LIB_MED" target="_blank" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center shrink-0">
+                            Open Full Screen <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                    <div class="w-full h-[650px] rounded-2xl overflow-hidden border border-slate-200 bg-white flex justify-center">
+                        <iframe src="https://johnnycholmc.github.io/CINS/?program=LIB_MED" class="w-full h-full border-0" title="CINS Library Media Knowledge Site"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Sequence Table Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-slate-50 rounded-3xl border border-slate-200 space-y-8 mb-16">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="bg-teal-50 text-teal-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Course Schedule</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Recommended Course Rotation by Term</h2>
+                    <p class="text-slate-600 text-xs">Plan your Fall, Spring, and Summer terms efficiently across your M.Ed. progression.</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-navy-900 text-white">
+                                <th class="p-4 font-bold border-r border-navy-800">Fall Semester</th>
+                                <th class="p-4 font-bold border-r border-navy-800">Spring Semester</th>
+                                <th class="p-4 font-bold">Summer Semester</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="p-4 border-r border-slate-200 font-semibold text-navy-900">*EDM 540</td>
+                                <td class="p-4 border-r border-slate-200 font-semibold text-navy-900">*EDM 581</td>
+                                <td class="p-4 font-semibold text-navy-900">*EDM 530</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 border-r border-slate-200 font-semibold text-navy-900">*EDM 580</td>
+                                <td class="p-4 border-r border-slate-200 font-semibold text-navy-900">*EDM 583</td>
+                                <td class="p-4 font-semibold text-rose-600">EDM 510</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 border-r border-slate-200 font-semibold text-rose-600">EDM 510</td>
+                                <td class="p-4 border-r border-slate-200 font-semibold text-rose-600">EDM 510</td>
+                                <td class="p-4 font-semibold text-rose-600">EDM 595 B/C</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 border-r border-slate-200 font-semibold text-rose-600">EDM 595 A/B/C</td>
+                                <td class="p-4 border-r border-slate-200 font-semibold text-rose-600">EDM 595 A/B/C</td>
+                                <td class="p-4 text-slate-400">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Educator Excellence Scholarship & Financial Support Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-teal-900 text-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-teal-500/30 space-y-8">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-navy-700 pb-6">
+                        <div class="space-y-2">
+                            <span class="bg-gold-500/20 text-gold-400 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-gold-500/30">
+                                <i class="fa-solid fa-award mr-1"></i> Financial Assistance & Savings
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Educator Excellence Scholarship</h2>
+                            <p class="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
+                                Turn your B into an A! Certified Alabama educators admitted into approved graduate programs leading to Class A or Class AA certification automatically qualify for significant tuition reductions.
+                            </p>
+                        </div>
+                        <a href="https://www.southalabama.edu/colleges/ceps/educatorexcellence/" target="_blank" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-extrabold px-6 py-3.5 rounded-xl transition text-xs shadow-lg flex items-center shrink-0">
+                            Official Scholarship Portal <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
+                        </a>
+                    </div>
+
+                    <!-- Scholarship Highlights Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-navy-950/60 p-6 rounded-2xl border border-navy-700 space-y-2">
+                            <div class="text-teal-400 font-bold text-lg"><i class="fa-solid fa-percent mr-2"></i>20% Tuition Reduction</div>
+                            <p class="text-xs text-slate-300 leading-relaxed">Equates to 20% of tuition cost each semester for 6 consecutive semesters. Automatically applied upon admission.</p>
+                        </div>
+
+                        <div class="bg-navy-950/60 p-6 rounded-2xl border border-navy-700 space-y-2">
+                            <div class="text-gold-400 font-bold text-lg"><i class="fa-solid fa-chart-line mr-2"></i>Career & Salary Impact</div>
+                            <p class="text-xs text-slate-300 leading-relaxed">Positively impact your annual salary tier and retirement earnings while expanding your leadership potential in school media.</p>
+                        </div>
+
+                        <div class="bg-navy-950/60 p-6 rounded-2xl border border-navy-700 space-y-2">
+                            <div class="text-teal-400 font-bold text-lg"><i class="fa-solid fa-book-open mr-2"></i>National Board Support</div>
+                            <p class="text-xs text-slate-300 leading-relaxed">Elective courses are available to provide dedicated support for National Board Certification preparation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Eligibility & Requirements Footnote -->
+                    <div class="bg-navy-950/80 p-5 rounded-2xl border border-navy-800 text-[11px] text-slate-300 space-y-2">
+                        <p class="font-bold text-white"><i class="fa-solid fa-circle-info text-gold-400 mr-1.5"></i> Program Eligibility & Quick Rules:</p>
+                        <p class="leading-relaxed">
+                            Candidates must hold a valid Alabama Professional Educator certificate and be admitted into an approved program leading to a Class A or Class AA certificate. The <strong>Library Media M.Ed. and Educational Media & Technology programs</strong> qualify for this scholarship program. *(Note: Alternative initial certification and School Counseling programs are excluded). Students must maintain a 3.0 GPA and enroll prior to the start of the term.
+                        </p>
+                        <p class="pt-1 text-slate-400">
+                            For questions or admissions support, contact Graduate Studies at <strong class="text-white">(251) 380-2630</strong> or email <a href="mailto:ceps@southalabama.edu" class="text-teal-400 underline">ceps@southalabama.edu</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISTINCT SECTION BREAK: EXPLORE PAGES -->
+        <div class="bg-gradient-to-r from-teal-900 via-navy-900 to-teal-900 border-y-4 border-gold-500 py-5">
+            <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-4">
+                <span class="h-0.5 w-12 sm:w-28 bg-gradient-to-r from-transparent to-teal-400"></span>
+                <span class="bg-navy-950 text-teal-300 text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md border border-teal-400/40">
+                    <i class="fa-solid fa-compass mr-1.5"></i> Section 03 • Explore Program Portals
+                </span>
+                <span class="h-0.5 w-12 sm:w-28 bg-gradient-to-l from-transparent to-teal-400"></span>
+            </div>
+        </div>
+
+        <!-- QUICK ACCESS CARDS TO DEDICATED PAGES -->
+        <section class="py-16 bg-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2 mb-10">
+                    <span class="bg-navy-900 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Program Navigation</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Key Resources & Next Steps</h2>
+                    <p class="text-slate-600 text-xs">Jump directly to clinical guidelines, comprehensive exam rubrics, reciprocity FAQs, or faculty contact.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Internship Portal Card -->
+                    <a href="internship.html" class="group bg-white rounded-3xl border-2 border-slate-200 hover:border-teal-500 p-6 shadow-md transition-all flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl group-hover:bg-teal-500 group-hover:text-white transition">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-teal-600 transition">Internship Hub</h3>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                View the Internship Slide Deck, EDM 595 A/B/C requirements, 100 clinical hour breakdown, and Tevera guidelines.
+                            </p>
+                        </div>
+                        <div class="text-teal-600 font-extrabold text-xs flex items-center">
+                            Open Internship <i class="fa-solid fa-arrow-right ml-1.5 transform group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </a>
+
+                    <!-- Comprehensive Exam Portal Card -->
+                    <a href="comprehensive-exam.html" class="group bg-white rounded-3xl border-2 border-slate-200 hover:border-gold-500 p-6 shadow-md transition-all flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-gold-600 flex items-center justify-center text-xl group-hover:bg-gold-500 group-hover:text-navy-900 transition">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-gold-600 transition">Comp Exam</h3>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Review the 15–20 page Internship-Based Problem-Solving Paper format, checkpoints, and assessment rubric.
+                            </p>
+                        </div>
+                        <div class="text-gold-600 font-extrabold text-xs flex items-center">
+                            Open Comp Exam <i class="fa-solid fa-arrow-right ml-1.5 transform group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </a>
+
+                    <!-- FAQ Portal Card -->
+                    <a href="faq.html" class="group bg-white rounded-3xl border-2 border-slate-200 hover:border-blue-500 p-6 shadow-md transition-all flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl group-hover:bg-blue-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-circle-question"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-blue-600 transition">Certification FAQ</h3>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Search 12 detailed answers covering ALSDE reciprocity, MLIS transfers, transcript reviews, and pathways.
+                            </p>
+                        </div>
+                        <div class="text-blue-600 font-extrabold text-xs flex items-center">
+                            Open FAQ <i class="fa-solid fa-arrow-right ml-1.5 transform group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </a>
+
+                    <!-- Contact & Survey Portal Card -->
+                    <a href="contact.html" class="group bg-white rounded-3xl border-2 border-slate-200 hover:border-indigo-500 p-6 shadow-md transition-all flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl group-hover:bg-indigo-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-indigo-600 transition">Contact & Survey</h3>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Connect with program faculty, access official USA & ALSDE links, and complete the Prospective Student Survey.
+                            </p>
+                        </div>
+                        <div class="text-indigo-600 font-extrabold text-xs flex items-center">
+                            Open Contact <i class="fa-solid fa-arrow-right ml-1.5 transform group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Unified Footer -->
@@ -320,6 +621,12 @@
     </footer>
 
     <script>
+        function setActiveNav(element) {
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(l => l.classList.remove('active'));
+            element.classList.add('active');
+        }
+
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
