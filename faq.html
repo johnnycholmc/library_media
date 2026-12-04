@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Media Certification FAQ - University of South Alabama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            800: '#102a43',
+                            900: '#0A192F',
+                            950: '#060e1b',
+                        },
+                        teal: {
+                            400: '#26d0ce',
+                            500: '#00A896',
+                            600: '#00897b',
+                            700: '#00695c',
+                        },
+                        gold: {
+                            400: '#f6c343',
+                            500: '#F2A900',
+                            600: '#d99700',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #0A192F 0%, #112240 50%, #1E3A8A 100%);
+        }
+        .nav-link.active {
+            color: #26d0ce;
+            border-bottom: 2px solid #26d0ce;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+        }
+        .faq-answer.open {
+            max-height: 1200px;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md text-white shadow-lg border-b border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Logo Section -->
+                <a href="index.html" class="flex items-center space-x-3 cursor-pointer">
+                    <div class="relative w-12 h-12 rounded-full bg-white p-1 shadow-md flex items-center justify-center border-2 border-gold-500 overflow-hidden group">
+                        <img src="LMS Logo.jpeg" alt="Library Media Mascot Logo" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-300">
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="font-extrabold text-xl tracking-tight text-white">LMS</span>
+                            <span class="text-xs bg-teal-500/20 text-teal-400 font-semibold px-2 py-0.5 rounded-full border border-teal-500/30">USA CEPS</span>
+                        </div>
+                        <p class="text-xs text-slate-300 font-medium hidden sm:block">Library Media Specialist Community</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-3">
+                    <a href="index.html#home" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Home</a>
+                    <a href="index.html#med-program" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">M.Ed. Program</a>
+                    <a href="internship.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Internship</a>
+                    <a href="comprehensive-exam.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Comp Exam</a>
+                    <a href="faq.html" class="nav-link active px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">FAQ</a>
+                    <a href="contact.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Contact</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <a href="https://discord.gg/ZZGnaVb3zE" target="_blank" class="bg-indigo-600/90 hover:bg-indigo-600 text-white px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center shadow-sm">
+                        <i class="fa-brands fa-discord mr-1.5 text-sm"></i> Join Discord
+                    </a>
+                    <a href="https://www.southalabama.edu/departments/admissions/graduate.html" target="_blank" class="bg-gold-500 hover:bg-gold-600 text-navy-900 px-4 py-2 rounded-lg text-xs font-extrabold transition shadow-md flex items-center">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white p-2 rounded-md focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-navy-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="index.html#home" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Home</a>
+            <a href="index.html#med-program" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">M.Ed. Program</a>
+            <a href="internship.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Internship</a>
+            <a href="comprehensive-exam.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Comprehensive Exam</a>
+            <a href="faq.html" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-teal-400 bg-navy-900">FAQ</a>
+            <a href="contact.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Page Banner -->
+        <section class="hero-gradient text-white py-14 border-b-4 border-teal-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+                <div class="inline-flex items-center space-x-2 bg-teal-500/20 border border-teal-500/40 rounded-full px-3.5 py-1 text-xs text-teal-300 font-bold">
+                    <span>ALSDE Reciprocity & Admissions</span>
+                    <span>•</span>
+                    <span>South Alabama Media Program</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">Library Media Certification FAQ</h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+                    Answers to certification reciprocity, course transfers, MLIS evaluations, and degree program admissions.
+                </p>
+            </div>
+        </section>
+
+        <!-- FAQ Interactive Accordion Container -->
+        <section class="py-16 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                
+                <!-- Search Filter Box -->
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-sm"></i>
+                    <input type="text" id="faq-search" onkeyup="filterFAQ()" placeholder="Search FAQ questions (e.g. reciprocity, MLIS, transcript, hours)..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-11 pr-4 py-3 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none shadow-sm">
+                </div>
+
+                <!-- FAQ Accordion List (12 Questions) -->
+                <div class="space-y-4" id="faq-list">
+
+                    <!-- Q1 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-teal-500 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q1</span>
+                                <span>I already hold a Library Media certificate from another state. What should I do?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-teal-50/40 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3">
+                            <p class="font-medium text-navy-900">You may be eligible for Alabama certification through <strong>certificate reciprocity</strong>.</p>
+                            <p class="text-slate-600">For Library Media, Alabama generally requires:</p>
+                            <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+                                <li>A valid out-of-state professional educator certificate in Library Media</li>
+                                <li>At least a master’s degree</li>
+                                <li>Two full years of qualifying full-time professional educational experience in a P–12 school system</li>
+                            </ul>
+                            <p class="text-slate-600">ALSDE makes the final determination regarding reciprocity eligibility.</p>
+                            <div class="pt-2">
+                                <a href="https://www.alabamaachieves.org/teacher-center/teacher-certification/out-of-state-certificate/" target="_blank" class="inline-flex items-center text-teal-700 font-bold hover:underline bg-teal-100/60 px-3 py-1.5 rounded-lg border border-teal-200">
+                                    <i class="fa-solid fa-external-link mr-1.5 text-xs"></i> Start here: Official ALSDE Out-of-State Reciprocity Portal
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-gold-500 text-navy-950 font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q2</span>
+                                <span>I have an MLIS or another master’s degree, but I do NOT have a Library Media educator certificate. Can I become a school librarian in Alabama?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-amber-50/30 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3">
+                            <p class="font-medium text-navy-900">Possibly.</p>
+                            <p class="text-slate-600">In this situation, certificate reciprocity would generally not apply, because reciprocity is based on holding a valid professional educator certificate from another state—not simply having an MLIS or other graduate degree.</p>
+                            <p class="text-slate-600">You may instead need to complete an <strong>Alabama-approved Library Media certification program</strong>.</p>
+                            <p class="text-slate-600">At the University of South Alabama, your previous graduate coursework can be reviewed, and up to <strong class="text-navy-900 bg-amber-100 px-1.5 py-0.5 rounded">9 credit hours of eligible coursework</strong> may potentially count toward the elective portion of the program.</p>
+                            <p class="text-slate-600">The exact number of courses required depends on your:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                                <li>Previous degree</li>
+                                <li>Previous graduate coursework</li>
+                                <li>Current educator certification status</li>
+                                <li>Transcript review</li>
+                                <li>Alabama certification requirements</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-teal-500 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q3</span>
+                                <span>I have a teaching certificate from another state, but it is NOT in Library Media. Can I transfer it directly to Alabama Library Media?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-teal-50/40 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                            <p class="font-medium text-navy-900">Not necessarily.</p>
+                            <p class="text-slate-600">Alabama's instructional-support reciprocity pathway generally requires the out-of-state certificate to be in the same instructional support area. For example, someone seeking Alabama Library Media certification through this pathway would generally need an appropriate out-of-state Library Media certificate.</p>
+                            <p class="text-slate-600">You may need to pursue an approved Library Media certification program instead.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-gold-500 text-navy-950 font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q4</span>
+                                <span>I already have an Alabama teaching certificate and a master’s degree. Do I need another full master’s degree?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-amber-50/30 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                            <p class="font-medium text-navy-900">Not necessarily.</p>
+                            <p class="text-slate-600">Depending on your existing degree, certification, and previous coursework, you may be able to pursue a <strong class="text-navy-900 bg-amber-100 px-1.5 py-0.5 rounded">certification-only pathway</strong> rather than completing another full master’s degree.</p>
+                            <p class="text-slate-600">Previous graduate coursework may also be reviewed for up to 9 credit hours of eligible elective coursework, potentially allowing you to focus primarily on the Educational Media core courses and internships.</p>
+                            <p class="text-slate-600">Your transcript and certification status must be reviewed before the exact number of required hours can be determined.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-teal-500 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q5</span>
+                                <span>I already have an MLIS. Can some of my previous courses transfer?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-teal-50/40 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                            <p class="font-medium text-navy-900">Possibly.</p>
+                            <p class="text-slate-600">The program can review previous graduate-level coursework, and up to <strong>9 credit hours</strong> may potentially be accepted toward elective requirements.</p>
+                            <p class="text-slate-600">Acceptance is not automatic. Courses are reviewed based on:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                                <li>Course content</li>
+                                <li>Graduate-level credit</li>
+                                <li>Relevance to program requirements</li>
+                                <li>Transcript and syllabus review when necessary</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-gold-500 text-navy-950 font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q6</span>
+                                <span>I have an MLIS and several years of professional library experience. Does that automatically qualify me for Alabama school-library certification?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-amber-50/30 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                            <p class="font-medium text-rose-600">No.</p>
+                            <p class="text-slate-600">An MLIS and professional library experience are valuable, but Alabama educator certification has separate requirements.</p>
+                            <p class="text-slate-600">For out-of-state Library Media reciprocity, ALSDE specifically requires qualifying educator certification and professional educational experience.</p>
+                            <p class="text-slate-600">Experience in an academic, public, or medical library should therefore not automatically be assumed to satisfy the P–12 experience requirement.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-teal-500 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q7</span>
+                                <span>I work in an academic or public library but want to transition to a P–12 school library. Which pathway should I consider?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-teal-50/40 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                            <p class="text-slate-600">If you do not already hold a professional Library Media educator certificate, an <strong>Alabama-approved Library Media certification program</strong> may be the more appropriate pathway.</p>
+                            <p class="text-slate-600">Your previous graduate degree and library coursework should be reviewed to determine how much of your prior education can apply toward the program.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-gold-500 text-navy-950 font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q8</span>
+                                <span>I have a Library Media certificate from another state but do not have two years of P–12 experience. Can I use reciprocity?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-amber-50/30 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                            <p class="text-slate-600">The ALSDE reciprocity document requires applicants in instructional support areas such as Library Media to verify two full years of full-time professional educational work experience in a P–12 school system.</p>
+                            <p class="text-slate-600">If you do not meet that requirement, contact ALSDE to determine your available certification options.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-teal-500 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q9</span>
+                                <span>Who decides whether my out-of-state certificate transfers?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-teal-50/40 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                            <p class="text-slate-600">The <strong>Alabama State Department of Education (ALSDE)</strong> makes the official certification determination.</p>
+                            <p class="text-slate-600">The University of South Alabama can help you understand your educational program options, but ALSDE determines whether an out-of-state certificate qualifies for Alabama reciprocity.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-gold-500 text-navy-950 font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q10</span>
+                                <span>Who decides how many courses I need at South Alabama?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-amber-50/30 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                            <p class="text-slate-600">Your previous degree, transcripts, coursework, and certification status need to be reviewed by the Library Media program and certification office.</p>
+                            <p class="text-slate-600">Depending on your background, you may qualify for different pathways, and eligible prior coursework may reduce the number of courses you need.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-teal-500 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q11</span>
+                                <span>What is the easiest way to determine my pathway?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-teal-50/40 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3">
+                            <p class="font-medium text-navy-900">Think of it this way:</p>
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <strong class="text-teal-700 block">I already have an out-of-state Library Media educator certificate</strong>
+                                    <span>→ Check ALSDE reciprocity first</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <strong class="text-teal-700 block">I have an MLIS but no Library Media educator certificate</strong>
+                                    <span>→ Explore the USA Library Media certification program</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <strong class="text-teal-700 block">I have an Alabama educator certificate + master’s degree</strong>
+                                    <span>→ Ask about the certification-only pathway</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <strong class="text-teal-700 block">I have previous graduate coursework</strong>
+                                    <span>→ Request a transcript review for possible transfer/elective credit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q12 -->
+                    <div class="faq-item bg-white border-2 border-slate-200 hover:border-teal-400 rounded-2xl shadow-sm overflow-hidden transition-all">
+                        <button onclick="toggleFAQ(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-gold-500 text-navy-950 font-extrabold text-xs px-2.5 py-1 rounded-lg shrink-0 shadow-sm">Q12</span>
+                                <span>Can I talk with someone before applying?</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer bg-amber-50/30 border-t border-slate-100 p-6 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3">
+                            <p class="text-slate-600">Prospective students are encouraged to discuss their educational background and certification goals before applying so that we can help identify the most appropriate pathway.</p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <a href="contact.html" class="inline-flex items-center text-teal-800 font-bold hover:underline bg-teal-50 px-4 py-2 rounded-xl border border-teal-200 text-xs">
+                                    <i class="fa-solid fa-envelope mr-2 text-sm text-teal-600"></i> Visit Contact & Survey Page
+                                </a>
+                                <a href="https://discord.gg/ZZGnaVb3zE" target="_blank" class="inline-flex items-center text-indigo-700 font-bold hover:underline bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-200 text-xs">
+                                    <i class="fa-brands fa-discord mr-2 text-sm text-indigo-600"></i> Join the Library Media Community on Discord
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Unified Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-navy-800 text-xs py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-white font-extrabold text-base">
+                        <span class="text-teal-400">LMS</span>
+                        <span>Specialist Community</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Connecting school librarians, educators, and researchers across South Alabama & the Gulf Coast.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">Quick Links</span>
+                    <ul class="space-y-1.5">
+                        <li><a href="index.html#home" class="hover:text-teal-400 transition">Home</a></li>
+                        <li><a href="index.html#med-program" class="hover:text-teal-400 transition">M.Ed. Program</a></li>
+                        <li><a href="internship.html" class="hover:text-teal-400 transition">Internship Hub</a></li>
+                        <li><a href="comprehensive-exam.html" class="hover:text-teal-400 transition">Comprehensive Exam</a></li>
+                        <li><a href="faq.html" class="hover:text-teal-400 transition">FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-teal-400 transition">Contact & Survey</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">Community Resources</span>
+                    <ul class="space-y-1.5">
+                        <li><a href="https://discord.gg/ZZGnaVb3zE" target="_blank" class="hover:text-indigo-400 transition">LMC Discord Channel</a></li>
+                        <li><a href="https://tinyurl.com/librarymediacommunity" target="_blank" class="hover:text-teal-400 transition">Join Network Form</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">University Contact</span>
+                    <p class="text-slate-400">College of Education & Professional Studies</p>
+                    <p class="text-slate-400">University of South Alabama</p>
+                    <p class="text-slate-400">Mobile, AL 36688</p>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-navy-900 text-center text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2026 Library Media Specialist Community (LMS). University of South Alabama.</p>
+                <p>Designed for South Alabama Educational Media Specialists</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleFAQ(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            answer.classList.toggle('open');
+            if (icon) {
+                icon.classList.toggle('rotate-180');
+            }
+        }
+
+        function filterFAQ() {
+            const query = document.getElementById('faq-search').value.toLowerCase();
+            const items = document.querySelectorAll('.faq-item');
+
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
