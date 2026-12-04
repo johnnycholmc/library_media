@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Exam & Capstone - University of South Alabama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            800: '#102a43',
+                            900: '#0A192F',
+                            950: '#060e1b',
+                        },
+                        teal: {
+                            400: '#26d0ce',
+                            500: '#00A896',
+                            600: '#00897b',
+                            700: '#00695c',
+                        },
+                        gold: {
+                            400: '#f6c343',
+                            500: '#F2A900',
+                            600: '#d99700',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #0A192F 0%, #112240 50%, #1E3A8A 100%);
+        }
+        .nav-link.active {
+            color: #26d0ce;
+            border-bottom: 2px solid #26d0ce;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md text-white shadow-lg border-b border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Logo Section -->
+                <a href="index.html" class="flex items-center space-x-3 cursor-pointer">
+                    <div class="relative w-12 h-12 rounded-full bg-white p-1 shadow-md flex items-center justify-center border-2 border-gold-500 overflow-hidden group">
+                        <img src="LMS Logo.jpeg" alt="Library Media Mascot Logo" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-300">
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="font-extrabold text-xl tracking-tight text-white">LMS</span>
+                            <span class="text-xs bg-teal-500/20 text-teal-400 font-semibold px-2 py-0.5 rounded-full border border-teal-500/30">USA CEPS</span>
+                        </div>
+                        <p class="text-xs text-slate-300 font-medium hidden sm:block">Library Media Specialist Community</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-3">
+                    <a href="index.html#home" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Home</a>
+                    <a href="index.html#med-program" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">M.Ed. Program</a>
+                    <a href="internship.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Internship</a>
+                    <a href="comprehensive-exam.html" class="nav-link active px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Comp Exam</a>
+                    <a href="index.html#faq" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">FAQ</a>
+                    <a href="index.html#survey" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Survey</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <a href="https://discord.gg/ZZGnaVb3zE" target="_blank" class="bg-indigo-600/90 hover:bg-indigo-600 text-white px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center shadow-sm">
+                        <i class="fa-brands fa-discord mr-1.5 text-sm"></i> Join Discord
+                    </a>
+                    <a href="https://www.southalabama.edu/departments/admissions/graduate.html" target="_blank" class="bg-gold-500 hover:bg-gold-600 text-navy-900 px-4 py-2 rounded-lg text-xs font-extrabold transition shadow-md flex items-center">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white p-2 rounded-md focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-navy-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="index.html#home" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Home</a>
+            <a href="index.html#med-program" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">M.Ed. Program</a>
+            <a href="internship.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Internship</a>
+            <a href="comprehensive-exam.html" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-teal-400 bg-navy-900">Comprehensive Exam</a>
+            <a href="index.html#faq" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">FAQ</a>
+            <a href="index.html#survey" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Survey</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Page Banner -->
+        <section class="hero-gradient text-white py-14 border-b-4 border-gold-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+                <div class="inline-flex items-center space-x-2 bg-teal-500/20 border border-teal-500/40 rounded-full px-3.5 py-1 text-xs text-teal-300 font-bold">
+                    <span>Program Exit Assessment</span>
+                    <span>•</span>
+                    <span>M.Ed. & Certification Pathways</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">Comprehensive Examination</h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+                    Both the M.Ed. in Library Media and the Library Media Certification Pathway culminate in an Internship-Based Capstone Paper demonstrating mastery of AASL National Standards and evidence-based school library leadership.
+                </p>
+            </div>
+        </section>
+
+        <!-- Core Overview Cards -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-3 border-t-4 border-t-teal-500 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-file-pen"></i>
+                        </div>
+                        <h3 class="font-extrabold text-navy-900 text-base">Internship-Based Capstone</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Rather than a traditional sit-down test, the comprehensive exam is structured as an applied capstone paper grounded in your concurrent clinical internship problem-solving and practice.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-3 border-t-4 border-t-gold-500 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3 class="font-extrabold text-navy-900 text-base">When to Complete</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Completed during your final semester (or final internship block) after completing core Educational Media coursework. Candidates must apply for graduation/comprehensive exam in the term of completion.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-3 border-t-4 border-t-navy-800 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-slate-200 text-navy-900 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="font-extrabold text-navy-900 text-base">Praxis Requirement</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            In addition to passing the Comprehensive Exam capstone, candidates seeking Alabama Class A certification must achieve a passing score on the required ETS Praxis Library Media exam.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Capstone Paper Components -->
+                <div class="bg-slate-50 rounded-3xl border border-slate-200 p-8 sm:p-10 space-y-6 shadow-md">
+                    <div class="border-b border-slate-200 pb-4">
+                        <span class="bg-teal-50 text-teal-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Capstone Structure</span>
+                        <h2 class="text-2xl font-extrabold text-navy-900 mt-2">Key Components of the Capstone Paper</h2>
+                        <p class="text-xs text-slate-600 mt-1">Synthesize theory, research, and hands-on clinical practice across four primary areas:</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-navy-900 text-teal-400 text-xs font-extrabold px-2.5 py-0.5 rounded-md">01</span>
+                                <h4 class="font-bold text-navy-900 text-sm">Context & Problem Identification</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Define an authentic instructional, collection, technology, or literacy challenge identified during your P–12 school library internship placement.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-navy-900 text-teal-400 text-xs font-extrabold px-2.5 py-0.5 rounded-md">02</span>
+                                <h4 class="font-bold text-navy-900 text-sm">Literature & Standards Alignment</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Connect your intervention to current scholarly literature in educational media and align goals with the AASL National School Library Standards.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-navy-900 text-teal-400 text-xs font-extrabold px-2.5 py-0.5 rounded-md">03</span>
+                                <h4 class="font-bold text-navy-900 text-sm">Action Plan & Implementation</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Detail the collaborative instructional design, resource curation, or program initiative executed alongside your supervising library media specialist.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-navy-900 text-teal-400 text-xs font-extrabold px-2.5 py-0.5 rounded-md">04</span>
+                                <h4 class="font-bold text-navy-900 text-sm">Data Evaluation & Leadership Reflection</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Analyze student learning or library usage outcomes, reflect on professional growth, and outline recommendations for sustained school-wide impact.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step-by-Step Checklist -->
+                <div class="bg-navy-900 text-white rounded-3xl p-8 sm:p-10 border border-navy-700 shadow-xl space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-navy-800 pb-4">
+                        <div>
+                            <h3 class="text-xl font-bold">Candidate Preparation Checklist</h3>
+                            <p class="text-slate-300 text-xs mt-1">Ensure all steps are completed prior to your final term deadlines.</p>
+                        </div>
+                        <a href="internship.html" class="bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center shrink-0">
+                            Review Internship Hub <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-300">
+                        <div class="bg-navy-950 p-5 rounded-2xl border border-navy-800 space-y-2">
+                            <span class="text-gold-400 font-extrabold uppercase tracking-wider text-[10px]">Step 1 • Advising</span>
+                            <h4 class="font-bold text-white text-sm">Confirm Degree Audit</h4>
+                            <p class="leading-relaxed">Meet with your faculty advisor at least one semester prior to graduation to verify all 30 credit hours (or certification requirements) are on track.</p>
+                        </div>
+
+                        <div class="bg-navy-950 p-5 rounded-2xl border border-navy-800 space-y-2">
+                            <span class="text-teal-400 font-extrabold uppercase tracking-wider text-[10px]">Step 2 • Registration</span>
+                            <h4 class="font-bold text-white text-sm">Submit Exam & Graduation Forms</h4>
+                            <p class="leading-relaxed">Submit your official Graduation Application and Comprehensive Exam registration through the College of Education & Professional Studies by the term deadline.</p>
+                        </div>
+
+                        <div class="bg-navy-950 p-5 rounded-2xl border border-navy-800 space-y-2">
+                            <span class="text-gold-400 font-extrabold uppercase tracking-wider text-[10px]">Step 3 • Submission</span>
+                            <h4 class="font-bold text-white text-sm">Submit Capstone & Praxis Scores</h4>
+                            <p class="leading-relaxed">Upload your finalized capstone paper for faculty committee review and ensure official Praxis scores are sent to the University of South Alabama.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Unified Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-navy-800 text-xs py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-white font-extrabold text-base">
+                        <span class="text-teal-400">LMS</span>
+                        <span>Specialist Community</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Connecting school librarians, educators, and researchers across South Alabama & the Gulf Coast.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">Quick Links</span>
+                    <ul class="space-y-1.5">
+                        <li><a href="index.html#home" class="hover:text-teal-400 transition">Home</a></li>
+                        <li><a href="index.html#med-program" class="hover:text-teal-400 transition">M.Ed. Program</a></li>
+                        <li><a href="internship.html" class="hover:text-teal-400 transition">Internship Hub</a></li>
+                        <li><a href="comprehensive-exam.html" class="hover:text-teal-400 transition">Comprehensive Exam</a></li>
+                        <li><a href="index.html#faq" class="hover:text-teal-400 transition">FAQ</a></li>
+                        <li><a href="index.html#survey" class="hover:text-teal-400 transition">Survey</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">Community Resources</span>
+                    <ul class="space-y-1.5">
+                        <li><a href="https://discord.gg/ZZGnaVb3zE" target="_blank" class="hover:text-indigo-400 transition">LMC Discord Channel</a></li>
+                        <li><a href="https://tinyurl.com/librarymediacommunity" target="_blank" class="hover:text-teal-400 transition">Join Network Form</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">University Contact</span>
+                    <p class="text-slate-400">College of Education & Professional Studies</p>
+                    <p class="text-slate-400">University of South Alabama</p>
+                    <p class="text-slate-400">Mobile, AL 36688</p>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-navy-900 text-center text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2026 Library Media Specialist Community (LMS). University of South Alabama.</p>
+                <p>Designed for South Alabama Educational Media Specialists</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
