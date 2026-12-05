@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praxis Exam (#5312) Information - University of South Alabama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            800: '#102a43',
+                            900: '#0A192F',
+                            950: '#060e1b',
+                        },
+                        teal: {
+                            400: '#26d0ce',
+                            500: '#00A896',
+                            600: '#00897b',
+                            700: '#00695c',
+                        },
+                        gold: {
+                            400: '#f6c343',
+                            500: '#F2A900',
+                            600: '#d99700',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #0A192F 0%, #112240 50%, #1E3A8A 100%);
+        }
+        .nav-link.active {
+            color: #26d0ce;
+            border-bottom: 2px solid #26d0ce;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md text-white shadow-lg border-b border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Logo Section -->
+                <a href="index.html" class="flex items-center space-x-3 cursor-pointer">
+                    <div class="relative w-12 h-12 rounded-full bg-white p-1 shadow-md flex items-center justify-center border-2 border-gold-500 overflow-hidden group">
+                        <img src="LMS Logo.jpeg" alt="Library Media Mascot Logo" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-300">
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="font-extrabold text-xl tracking-tight text-white">LMS</span>
+                            <span class="text-xs bg-teal-500/20 text-teal-400 font-semibold px-2 py-0.5 rounded-full border border-teal-500/30">USA CEPS</span>
+                        </div>
+                        <p class="text-xs text-slate-300 font-medium hidden sm:block">Library Media Specialist Community</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-3">
+                    <a href="index.html#home" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Home</a>
+                    <a href="internship.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Internship</a>
+                    <a href="comprehensive-exam.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Comp Exam</a>
+                    <a href="praxis-exam.html" class="nav-link active px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Praxis Exam</a>
+                    <a href="faq.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">FAQ</a>
+                    <a href="contact.html" class="nav-link px-3 py-2 text-sm font-semibold transition-all hover:text-teal-400">Contact</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <a href="https://discord.gg/ZZGnaVb3zE" target="_blank" class="bg-indigo-600/90 hover:bg-indigo-600 text-white px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center shadow-sm">
+                        <i class="fa-brands fa-discord mr-1.5 text-sm"></i> Join Discord
+                    </a>
+                    <a href="https://www.southalabama.edu/departments/admissions/graduate.html" target="_blank" class="bg-gold-500 hover:bg-gold-600 text-navy-900 px-4 py-2 rounded-lg text-xs font-extrabold transition shadow-md flex items-center">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white p-2 rounded-md focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-navy-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="index.html#home" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Home</a>
+            <a href="internship.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Internship</a>
+            <a href="comprehensive-exam.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Comp Exam</a>
+            <a href="praxis-exam.html" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-teal-400 bg-navy-900">Praxis Exam</a>
+            <a href="faq.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">FAQ</a>
+            <a href="contact.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-navy-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Page Banner -->
+        <section class="hero-gradient text-white py-14 border-b-4 border-teal-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+                <div class="inline-flex items-center space-x-2 bg-gold-500/20 border border-gold-500/40 rounded-full px-3.5 py-1 text-xs text-gold-400 font-bold">
+                    <span>ALSDE Certification Requirement</span>
+                    <span>•</span>
+                    <span>Test Code #5312</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">Praxis Exam Information (#5312)</h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+                    <strong>Alabama Library Media Specialist (P–12) Certification: Praxis 5312 Guide.</strong> To obtain certification as a Library Media Specialist (P–12) through the Alabama State Department of Education (ALSDE), candidates must take the current ETS Praxis subject assessment.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 1: KEY EXAM METRICS & OVERVIEW -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <!-- 4 Highlight Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 border-t-4 border-t-teal-500 shadow-sm">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Exam Name</span>
+                        <h3 class="text-xl font-extrabold text-navy-900 mt-1">School Librarian</h3>
+                        <p class="text-xs text-slate-600 mt-1">ETS Praxis Subject Assessment</p>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 border-t-4 border-t-blue-600 shadow-sm">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Test Code</span>
+                        <h3 class="text-2xl font-extrabold text-navy-900 mt-1">5312</h3>
+                        <p class="text-xs text-slate-600 mt-1">Supersedes discontinued 5311/0310</p>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 border-t-4 border-t-gold-500 shadow-sm">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Alabama Qualifying Score</span>
+                        <h3 class="text-2xl font-extrabold text-emerald-700 mt-1">154</h3>
+                        <p class="text-xs text-slate-600 mt-1">Effective September 1, 2023</p>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 border-t-4 border-t-navy-900 shadow-sm">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Format & Time</span>
+                        <h3 class="text-xl font-extrabold text-navy-900 mt-1">120 Questions</h3>
+                        <p class="text-xs text-slate-600 mt-1">120 Minutes (2 Hours) • Computerized</p>
+                    </div>
+                </div>
+
+                <!-- Exam Overview & Administration Details -->
+                <div class="bg-slate-50 rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-md space-y-6">
+                    <div class="border-b border-slate-200 pb-4">
+                        <span class="bg-teal-50 text-teal-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Test Structure</span>
+                        <h2 class="text-2xl font-extrabold text-navy-900 mt-2">Exam Overview & Administration</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
+                            <h4 class="font-extrabold text-navy-900 flex items-center">
+                                <i class="fa-solid fa-laptop-file text-teal-600 mr-2"></i> Format & Testing Time
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Computer-delivered assessment consisting of <strong>120 selected-response questions</strong> with a testing time of <strong>120 minutes (2 hours)</strong>.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
+                            <h4 class="font-extrabold text-navy-900 flex items-center">
+                                <i class="fa-solid fa-calendar-check text-blue-600 mr-2"></i> Administration & Dates
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Administered continuously year-round in recurring monthly testing windows through ETS at authorized Prometric testing centers or via remote at-home testing.
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
+                            <h4 class="font-extrabold text-navy-900 flex items-center">
+                                <i class="fa-solid fa-award text-gold-600 mr-2"></i> Standards Alignment
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Based on the <strong>ALA/AASL/CAEP School Librarian standards</strong> covering program administration, information access, instructional collaboration, and collection management.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISTINCT SECTION BREAK -->
+        <div class="bg-navy-900 border-y-4 border-teal-500 py-4">
+            <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-4">
+                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-r from-transparent to-gold-500"></span>
+                <span class="bg-navy-950 text-gold-400 text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md border border-gold-500/40">
+                    <i class="fa-solid fa-chart-pie mr-1.5"></i> Exam Content & Categories (120 Questions)
+                </span>
+                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-l from-transparent to-gold-500"></span>
+            </div>
+        </div>
+
+        <!-- SECTION 2: EXAM CONTENT & CATEGORIES -->
+        <section class="py-16 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <span class="bg-teal-50 text-teal-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Content Blueprint</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Praxis School Librarians Exam Content</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">Breakdown of the five core domains assessed on the Praxis 5312 examination.</p>
+                </div>
+
+                <!-- Visual Semicircle Content Overview Card -->
+                <div class="bg-[#564d59] text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-300 space-y-8">
+                    <h3 class="text-center text-lg sm:text-2xl font-bold tracking-wider uppercase text-slate-100">Praxis School Librarians Exam Content</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div class="bg-[#f2ecee] text-[#453d47] rounded-2xl p-5 text-center space-y-2 shadow-md">
+                            <span class="inline-block bg-[#564d59] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">21–24 Questions</span>
+                            <div class="text-2xl text-[#564d59] pt-1"><i class="fa-solid fa-clipboard-list"></i></div>
+                            <h4 class="font-extrabold text-xs sm:text-sm uppercase tracking-tight">1. Program Administration</h4>
+                        </div>
+
+                        <div class="bg-[#f2ecee] text-[#453d47] rounded-2xl p-5 text-center space-y-2 shadow-md">
+                            <span class="inline-block bg-[#564d59] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">24–26 Questions</span>
+                            <div class="text-2xl text-[#564d59] pt-1"><i class="fa-solid fa-book-bookmark"></i></div>
+                            <h4 class="font-extrabold text-xs sm:text-sm uppercase tracking-tight">2. Collection Development</h4>
+                        </div>
+
+                        <div class="bg-[#f2ecee] text-[#453d47] rounded-2xl p-5 text-center space-y-2 shadow-md">
+                            <span class="inline-block bg-[#564d59] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">24–26 Questions</span>
+                            <div class="text-2xl text-[#564d59] pt-1"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                            <h4 class="font-extrabold text-xs sm:text-sm uppercase tracking-tight">3. Information Access</h4>
+                        </div>
+
+                        <div class="bg-[#f2ecee] text-[#453d47] rounded-2xl p-5 text-center space-y-2 shadow-md">
+                            <span class="inline-block bg-[#564d59] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">30–33 Questions</span>
+                            <div class="text-2xl text-[#564d59] pt-1"><i class="fa-solid fa-chalkboard-user"></i></div>
+                            <h4 class="font-extrabold text-xs sm:text-sm uppercase tracking-tight">4. Teaching and Learning</h4>
+                        </div>
+
+                        <div class="bg-[#f2ecee] text-[#453d47] rounded-2xl p-5 text-center space-y-2 shadow-md">
+                            <span class="inline-block bg-[#564d59] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">14–18 Questions</span>
+                            <div class="text-2xl text-[#564d59] pt-1"><i class="fa-solid fa-bullhorn"></i></div>
+                            <h4 class="font-extrabold text-xs sm:text-sm uppercase tracking-tight">5. Leadership and Advocacy</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Category Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Category 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-3 border-l-4 border-l-teal-500">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-navy-900 text-lg">1. Program Administration</h3>
+                            <span class="bg-teal-50 text-teal-700 text-xs font-extrabold px-3 py-1 rounded-full">21–24 questions</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Assesses your ability to:</p>
+                        <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                            <li>Develop and manage the school library media program</li>
+                            <li>Create budgets and manage resources</li>
+                            <li>Align library programs with school goals</li>
+                            <li>Supervise and evaluate staff</li>
+                            <li>Develop policies and procedures</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-3 border-l-4 border-l-blue-600">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-navy-900 text-lg">2. Collection Development</h3>
+                            <span class="bg-blue-50 text-blue-700 text-xs font-extrabold px-3 py-1 rounded-full">24–26 questions</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Assesses your knowledge of:</p>
+                        <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                            <li>Selecting and evaluating resources</li>
+                            <li>Weeding and maintaining collections</li>
+                            <li>Understanding copyright and licensing</li>
+                            <li>Managing digital and physical materials</li>
+                            <li>Addressing diversity, equity, and inclusion in resources</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-3 border-l-4 border-l-indigo-600">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-navy-900 text-lg">3. Information Access and Delivery</h3>
+                            <span class="bg-indigo-50 text-indigo-700 text-xs font-extrabold px-3 py-1 rounded-full">24–26 questions</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Covers:</p>
+                        <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                            <li>Cataloging and classification systems</li>
+                            <li>Providing reference services</li>
+                            <li>Using online databases and search tools</li>
+                            <li>Facilitating interlibrary loans</li>
+                            <li>Ensuring equitable access to resources</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 4 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-3 border-l-4 border-l-gold-500">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-navy-900 text-lg">4. Teaching and Learning</h3>
+                            <span class="bg-amber-50 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">30–33 questions</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Includes:</p>
+                        <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                            <li>Integrating information literacy into curriculum</li>
+                            <li>Collaborating with teachers to design lessons</li>
+                            <li>Teaching research strategies and critical thinking</li>
+                            <li>Evaluating student learning outcomes</li>
+                            <li>Supporting technology use in instruction</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 5 (Full Width) -->
+                    <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-3 border-l-4 border-l-navy-900">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-navy-900 text-lg">5. Professional Development, Leadership, and Advocacy</h3>
+                            <span class="bg-slate-100 text-navy-900 text-xs font-extrabold px-3 py-1 rounded-full">14–18 questions</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Focuses on:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                                <li>Staying current with trends in library sciences</li>
+                                <li>Participating in professional organizations</li>
+                                <li>Advocating for the role of school librarians</li>
+                                <li>Building partnerships with community stakeholders</li>
+                                <li>Leading professional development for teachers to support information literacy and digital citizenship</li>
+                            </ul>
+                            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                                <li>Mentoring colleagues and future librarians to strengthen the profession</li>
+                                <li>Demonstrating leadership in schoolwide initiatives that promote equitable access to resources and learning opportunities</li>
+                                <li>Engaging in continuous self-reflection and growth to improve library programs and services</li>
+                                <li>Communicating the value of the library program to administrators, families, and the wider community</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource Credits -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+                    <span><i class="fa-solid fa-circle-info text-teal-600 mr-1.5"></i> Content overview credits:</span>
+                    <div class="flex flex-wrap gap-3 font-semibold">
+                        <a href="https://prepsaret.com/courses/school-librarian-5312" target="_blank" class="text-teal-700 hover:underline">Prepsaret (School Librarian 5312) &rarr;</a>
+                        <a href="https://www.mometrix.com/academy/praxis-ii/library/" target="_blank" class="text-teal-700 hover:underline">Mometrix Academy &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISTINCT SECTION BREAK -->
+        <div class="bg-navy-900 border-y-4 border-gold-500 py-4">
+            <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-4">
+                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-r from-transparent to-teal-400"></span>
+                <span class="bg-navy-950 text-teal-400 text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md border border-teal-500/40">
+                    <i class="fa-solid fa-book-open-reader mr-1.5"></i> Registration, Study Resources & State Policies
+                </span>
+                <span class="h-0.5 w-16 sm:w-32 bg-gradient-to-l from-transparent to-teal-400"></span>
+            </div>
+        </div>
+
+        <!-- SECTION 3: WHEN & WHERE, PREP RESOURCES & STATE POLICY DOCUMENTS -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+                <!-- When & Where to Take the Exam -->
+                <div class="bg-navy-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-navy-700 space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-navy-800 pb-4">
+                        <div>
+                            <span class="bg-teal-500/20 text-teal-300 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Scheduling & Testing</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-2">When & Where to Take the Exam</h2>
+                        </div>
+                        <a href="https://praxis.ets.org/" target="_blank" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-extrabold px-5 py-3 rounded-xl transition text-xs shadow-lg flex items-center shrink-0">
+                            ETS Praxis Account Portal <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-300">
+                        <div class="bg-navy-950 p-6 rounded-2xl border border-navy-800 space-y-2">
+                            <h3 class="font-bold text-teal-400 text-base"><i class="fa-solid fa-user-graduate mr-2"></i>Eligibility & Timing</h3>
+                            <p class="leading-relaxed">
+                                Candidates are eligible to sit for the Praxis 5312 after completing (or during the final stages of) their approved graduate educator preparation program in Library Media.
+                            </p>
+                        </div>
+
+                        <div class="bg-navy-950 p-6 rounded-2xl border border-navy-800 space-y-2">
+                            <h3 class="font-bold text-gold-400 text-base"><i class="fa-solid fa-location-dot mr-2"></i>Registration & Testing Location</h3>
+                            <p class="leading-relaxed">
+                                Register online through your <a href="https://praxis.ets.org/" target="_blank" class="text-teal-400 underline font-semibold">ETS Praxis Account</a>. You may schedule an appointment at an authorized <strong>Prometric Testing Center</strong> or choose the <strong>ETS Praxis At-Home</strong> testing option.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Preparation Resources -->
+                <div class="space-y-6">
+                    <div>
+                        <span class="bg-teal-50 text-teal-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Exam Prep</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">Recommended Preparation Resources</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Core Study Books -->
+                        <div class="bg-slate-50 rounded-3xl border border-slate-200 p-7 space-y-4">
+                            <h3 class="font-extrabold text-navy-900 text-lg flex items-center">
+                                <i class="fa-solid fa-book text-teal-600 mr-2.5"></i> Core Study Books
+                            </h3>
+                            <div class="space-y-3">
+                                <a href="https://store.mometrix.com/products/praxsclib5312ebook" target="_blank" class="block bg-white hover:border-teal-500 border border-slate-200 rounded-2xl p-4 transition shadow-sm group">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-navy-900 text-sm group-hover:text-teal-600 transition">Praxis School Librarian (5312) Secrets Study Guide</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-teal-600 text-xs"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">Published by Mometrix</p>
+                                </a>
+
+                                <a href="https://praxis.ets.org/the-official-praxis-prep-ebook-school-librarian-5900003029.html" target="_blank" class="block bg-white hover:border-teal-500 border border-slate-200 rounded-2xl p-4 transition shadow-sm group">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-navy-900 text-sm group-hover:text-teal-600 transition">The Official Praxis Prep eBook: School Librarian</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-teal-600 text-xs"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">Published by ETS</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Online Practice & Test Prep Portals -->
+                        <div class="bg-slate-50 rounded-3xl border border-slate-200 p-7 space-y-4">
+                            <h3 class="font-extrabold text-navy-900 text-lg flex items-center">
+                                <i class="fa-solid fa-laptop-code text-blue-600 mr-2.5"></i> Online Practice & Test Prep Portals
+                            </h3>
+                            <div class="space-y-3">
+                                <a href="https://quizlet.com/965805607/praxis-5312-school-librarian-practice-test-flash-cards/" target="_blank" class="block bg-white hover:border-blue-500 border border-slate-200 rounded-2xl p-4 transition shadow-sm group">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-navy-900 text-sm group-hover:text-blue-600 transition">Quizlet: Praxis 5312 School Librarian Practice Test</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-blue-600 text-xs"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">Interactive Flashcards & Practice Questions</p>
+                                </a>
+
+                                <a href="https://www.mometrix.com/academy/praxis-ii/library/" target="_blank" class="block bg-white hover:border-blue-500 border border-slate-200 rounded-2xl p-4 transition shadow-sm group">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-navy-900 text-sm group-hover:text-blue-600 transition">Mometrix: Praxis School Librarian Exam Practice Test Questions</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-blue-600 text-xs"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">Mometrix Academy Free Practice Portal</p>
+                                </a>
+
+                                <a href="https://www.examedge.com/teaching/praxis/5312/praxis-school-librarian-5312-practice-tests.cfm" target="_blank" class="block bg-white hover:border-blue-500 border border-slate-200 rounded-2xl p-4 transition shadow-sm group">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-navy-900 text-sm group-hover:text-blue-600 transition">ExamEdge: Praxis School Librarians Practice Tests</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-blue-600 text-xs"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">Simulated Timed Praxis 5312 Practice Exams</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- State Policy Documents -->
+                <div class="bg-slate-50 rounded-3xl border border-slate-200 p-8 sm:p-10 space-y-6">
+                    <div class="border-b border-slate-200 pb-4">
+                        <span class="bg-gold-500/20 text-gold-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Alabama State Department of Education</span>
+                        <h2 class="text-2xl font-extrabold text-navy-900 mt-2">State Policy Documents & Testing Guidelines</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                            <span class="inline-block bg-amber-100 text-amber-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">ALSDE Memo FY23-2046</span>
+                            <h3 class="font-extrabold text-navy-900">Modification of Required Praxis Tests</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Adopted Praxis <strong>#5312 School Librarian</strong> (passing score <strong>154</strong>) effective September 1, 2023, replacing the discontinued #5311 Library Media Specialist test.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                            <span class="inline-block bg-teal-100 text-teal-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">ALSDE Assessment Manual</span>
+                            <h3 class="font-extrabold text-navy-900">Subject Assessment Passing Scores</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Per ALSDE Educator Assessment Policies, Library Media Specialist (P–12) candidates must achieve a minimum score of <strong>154</strong> on test code <strong>5312</strong>. For ALSDE Educator Assessment inquiries, call <strong>(334) 694-4872</strong>.
+                            </p>
+                        </div>
+
+                        <a href="https://teachinglicense.study.com/praxis/praxis-tests-in-alabama.html" target="_blank" class="bg-white hover:border-teal-500 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2 transition group flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="inline-block bg-blue-100 text-blue-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">External Guide</span>
+                                <h3 class="font-extrabold text-navy-900 group-hover:text-teal-600 transition">Praxis Tests in Alabama</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Overview of Alabama certification requirements, passing scores, and testing dates.
+                                </p>
+                            </div>
+                            <span class="text-teal-600 font-bold text-xs pt-2 inline-flex items-center">
+                                View Alabama Praxis Guide <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Unified Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-navy-800 text-xs py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-white font-extrabold text-base">
+                        <span class="text-teal-400">LMS</span>
+                        <span>Specialist Community</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Connecting school librarians, educators, and researchers across South Alabama & the Gulf Coast.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">Quick Links</span>
+                    <ul class="space-y-1.5">
+                        <li><a href="index.html#home" class="hover:text-teal-400 transition">Home</a></li>
+                        <li><a href="internship.html" class="hover:text-teal-400 transition">Internship Hub</a></li>
+                        <li><a href="comprehensive-exam.html" class="hover:text-teal-400 transition">Comprehensive Exam</a></li>
+                        <li><a href="praxis-exam.html" class="hover:text-teal-400 transition">Praxis Exam (#5312)</a></li>
+                        <li><a href="faq.html" class="hover:text-teal-400 transition">FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-teal-400 transition">Contact & Survey</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">Community Resources</span>
+                    <ul class="space-y-1.5">
+                        <li><a href="https://discord.gg/ZZGnaVb3zE" target="_blank" class="hover:text-indigo-400 transition">LMC Discord Channel</a></li>
+                        <li><a href="https://tinyurl.com/librarymediacommunity" target="_blank" class="hover:text-teal-400 transition">Join Network Form</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-white font-bold block text-sm">University Contact</span>
+                    <p class="text-slate-400">College of Education & Professional Studies</p>
+                    <p class="text-slate-400">University of South Alabama</p>
+                    <p class="text-slate-400">Mobile, AL 36688</p>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-navy-900 text-center text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2026 Library Media Specialist Community (LMS). University of South Alabama.</p>
+                <p>Designed for South Alabama Educational Media Specialists</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
